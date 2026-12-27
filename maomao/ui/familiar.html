@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>怪怪</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="familiar.css"></head>
+<body><header class="app-header"><div class="brand">怪怪</div><div class="row"><button id="stop" class="danger">停止脚本</button><button id="close">关闭</button></div></header>
+<main class="familiar-settings"><p id="status" role="status">正在连接…</p><p id="notice" class="notice" role="status"></p>
+<section class="panel"><div class="head"><h1>实时结果</h1><div class="row"><button id="read-start">开始读取</button><button id="read-stop">停止读取</button></div></div>
+<p id="reading-status" role="status">正在连接…</p>
+<p>剩余数量：<strong id="remaining">—</strong>　当前结果：<strong id="result-count">—</strong> 张</p>
+<div class="result-table"><table><thead><tr><th>序号</th><th>卡片名称／编号</th><th>等级代码</th><th>特殊标记</th><th>分解状态</th></tr></thead><tbody id="results"></tbody></table></div>
+<p class="muted">与首页小组件共用实时数据。移除小组件或关闭此窗口不停止任务；停止读取不停止脚本。</p></section>
+<section class="panel"><h1>后台开卡遇特殊即停</h1>
+<p>先在游戏中打开10张卡片的结果页。出现特殊边框卡立即停止；否则分解、二次确认，确认已分解后再开10张、二次确认，循环读取新结果。</p>
+<p>启动前已有的10张不计入本次张数。按内存剩余数量的实际减少计数；达到目标后保留最后一批结果。结果无法确认会停止，不重复点击。</p>
+<fieldset id="settings" disabled>
+<label>本次开卡张数（10的倍数，最多100万）<input id="maximum" type="number" min="10" max="1000000" step="10" value="10"></label>
+<p id="baseline">尚未截图校准</p><p id="game-exe" class="muted"></p>
+<div id="points" class="point-list"></div>
+<p class="muted">只需校准两个主按钮，二次确认由内存提交。运行不抢焦点、不移动系统鼠标；请保持游戏和卡包界面打开，不要最小化或同时操作游戏。移动卡包界面后请重新校准。</p>
+<div class="row"><button id="save" class="primary">保存设置</button><button id="run">启动后台脚本</button></div>
+</fieldset></section>
+<p>Ctrl+Alt+F10 全局停止。怪怪脚本与其他动作、脚本串行执行；掉线或窗口改变时停止，本次不自动重登续跑。</p>
+<p class="muted">每次结果确认最多等待30秒。运行中请用停止按钮退出；强制结束助手可能留下临时输入状态，此时需要重启游戏。</p>
+</main>
+
+<script src="webview.js"></script><script src="screenshot-selection.js"></script><script src="ocr-preview.js"></script><script src="familiar.js"></script></body></html>

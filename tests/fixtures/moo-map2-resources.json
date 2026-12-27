@@ -1,0 +1,95 @@
+{
+  "map_id": 867156000,
+  "resource_capture": "2026-11-15T11:12:02.064419+08:00",
+  "rope": {
+    "y1": -143,
+    "l": 0,
+    "y2": -3,
+    "uf": 1,
+    "x": 603,
+    "page": 4,
+    "piece": 37
+  },
+  "ground": {
+    "x1": 289,
+    "y1": 72,
+    "x2": 673,
+    "y2": 72,
+    "prev": 52,
+    "next": 56,
+    "piece": 3
+  },
+  "platform": {
+    "x1": 556,
+    "y1": -145,
+    "x2": 1309,
+    "y2": -145,
+    "prev": 0,
+    "next": 0,
+    "piece": 13
+  },
+  "click_target": {
+    "x": 680,
+    "y": -263,
+    "source": "User supplied world position of first waterdrop icon"
+  },
+  "screenshot_calibration": {
+    "source_name": "codex-clipboard-0f86f07f-b669-4ea1-8855-bdd0ad5c66d3.png",
+    "source_size": [
+      1368,
+      800
+    ],
+    "anchor_crop": [
+      529,
+      514,
+      593,
+      598
+    ],
+    "anchor_world": [
+      556,
+      -145
+    ],
+    "calculated_click_pixel": [
+      653,
+      396
+    ],
+    "calculated_click_rgb": [
+      255,
+      187,
+      204
+    ],
+    "note": "Calibration against user-provided screenshot only; no live click test performed"
+  },
+  "second_screenshot_calibration": {
+    "source_name": "codex-clipboard-c5f10563-ddd6-4d5e-851b-ed287c35cc08.png",
+    "anchor_pixel": [
+      564,
+      522
+    ],
+    "match_score": 1.0,
+    "calculated_click_pixel": [
+      688,
+      404
+    ],
+    "calculated_click_rgb": [
+      255,
+      187,
+      204
+    ],
+    "observed_character": {
+      "x": 710,
+      "y": -145
+    },
+    "note": "Read-only memory position and offline match against user screenshot; no game click sent"
+  },
+  "exit_portal": {
+    "pn": "NextPortal",
+    "pt": 7,
+    "horizontalImpact": 0,
+    "tn": "",
+    "x": 2082,
+    "y": 70,
+    "tm": 999999999,
+    "script": "PL_MooPQ_Next"
+  }
+}

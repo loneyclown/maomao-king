@@ -1,0 +1,1433 @@
+{
+  "version": 1,
+  "game_exe": "",
+  "actions": [
+    {
+      "id": "1c9f936e-11e9-4da5-8bdf-351495ed866c",
+      "name": "洗魔方",
+      "kind": "fixed",
+      "steps": [
+        {
+          "kind": "keys",
+          "delay_ms": 500,
+          "keys": [
+            32
+          ],
+          "hold_ms": 50
+        },
+        {
+          "kind": "keys",
+          "delay_ms": 500,
+          "keys": [
+            32
+          ],
+          "hold_ms": 50
+        }
+      ]
+    },
+    {
+      "id": "5ff58536-81ad-427c-be82-d78fba55c672",
+      "name": "周日组队",
+      "kind": "recorded",
+      "steps": [
+        {
+          "kind": "move",
+          "x": 656,
+          "y": 682,
+          "at_ms": 313
+        },
+        {
+          "kind": "move",
+          "x": 655,
+          "y": 676,
+          "at_ms": 375
+        },
+        {
+          "kind": "move",
+          "x": 648,
+          "y": 661,
+          "at_ms": 438
+        },
+        {
+          "kind": "move",
+          "x": 636,
+          "y": 646,
+          "at_ms": 500
+        },
+        {
+          "kind": "move",
+          "x": 618,
+          "y": 629,
+          "at_ms": 563
+        },
+        {
+          "kind": "move",
+          "x": 586,
+          "y": 605,
+          "at_ms": 625
+        },
+        {
+          "kind": "move",
+          "x": 569,
+          "y": 591,
+          "at_ms": 688
+        },
+        {
+          "kind": "move",
+          "x": 557,
+          "y": 583,
+          "at_ms": 750
+        },
+        {
+          "kind": "move",
+          "x": 549,
+          "y": 578,
+          "at_ms": 813
+        },
+        {
+          "kind": "move",
+          "x": 542,
+          "y": 574,
+          "at_ms": 875
+        },
+        {
+          "kind": "move",
+          "x": 542,
+          "y": 574,
+          "at_ms": 953
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 542,
+          "y": 574,
+          "at_ms": 953
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 542,
+          "y": 574,
+          "at_ms": 1063
+        },
+        {
+          "kind": "key",
+          "vk": 70,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 2422
+        },
+        {
+          "kind": "key",
+          "vk": 70,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 2516
+        },
+        {
+          "kind": "key",
+          "vk": 70,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 3610
+        },
+        {
+          "kind": "key",
+          "vk": 70,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 3703
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 5641
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 6407
+        },
+        {
+          "kind": "key",
+          "vk": 115,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 7657
+        },
+        {
+          "kind": "key",
+          "vk": 115,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 7797
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 8782
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 11766
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 12407
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 24391
+        },
+        {
+          "kind": "key",
+          "vk": 115,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 26782
+        },
+        {
+          "kind": "key",
+          "vk": 115,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 26922
+        },
+        {
+          "kind": "key",
+          "vk": 37,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 28125
+        },
+        {
+          "kind": "key",
+          "vk": 37,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 28766
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 31328
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 32032
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 32719
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 32844
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 35969
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 37797
+        },
+        {
+          "kind": "key",
+          "vk": 67,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 39094
+        },
+        {
+          "kind": "key",
+          "vk": 67,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 39266
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 39578
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 40407
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 41063
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 41360
+        },
+        {
+          "kind": "move",
+          "x": 551,
+          "y": 561,
+          "at_ms": 42016
+        },
+        {
+          "kind": "move",
+          "x": 616,
+          "y": 469,
+          "at_ms": 42078
+        },
+        {
+          "kind": "move",
+          "x": 650,
+          "y": 428,
+          "at_ms": 42141
+        },
+        {
+          "kind": "move",
+          "x": 665,
+          "y": 411,
+          "at_ms": 42203
+        },
+        {
+          "kind": "move",
+          "x": 670,
+          "y": 402,
+          "at_ms": 42266
+        },
+        {
+          "kind": "move",
+          "x": 711,
+          "y": 381,
+          "at_ms": 42328
+        },
+        {
+          "kind": "move",
+          "x": 744,
+          "y": 367,
+          "at_ms": 42391
+        },
+        {
+          "kind": "move",
+          "x": 748,
+          "y": 364,
+          "at_ms": 42453
+        },
+        {
+          "kind": "move",
+          "x": 751,
+          "y": 361,
+          "at_ms": 42516
+        },
+        {
+          "kind": "move",
+          "x": 747,
+          "y": 363,
+          "at_ms": 42578
+        },
+        {
+          "kind": "move",
+          "x": 739,
+          "y": 365,
+          "at_ms": 42641
+        },
+        {
+          "kind": "move",
+          "x": 738,
+          "y": 365,
+          "at_ms": 42844
+        },
+        {
+          "kind": "move",
+          "x": 728,
+          "y": 368,
+          "at_ms": 42907
+        },
+        {
+          "kind": "move",
+          "x": 726,
+          "y": 368,
+          "at_ms": 42969
+        },
+        {
+          "kind": "move",
+          "x": 722,
+          "y": 369,
+          "at_ms": 43032
+        },
+        {
+          "kind": "move",
+          "x": 722,
+          "y": 369,
+          "at_ms": 43141
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43141
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43266
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43313
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43438
+        },
+        {
+          "kind": "move",
+          "x": 722,
+          "y": 369,
+          "at_ms": 43500
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43500
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43625
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43688
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43813
+        },
+        {
+          "kind": "move",
+          "x": 722,
+          "y": 369,
+          "at_ms": 43860
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43860
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 43985
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 722,
+          "y": 369,
+          "at_ms": 44032
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 722,
+          "y": 369,
+          "at_ms": 44157
+        },
+        {
+          "kind": "move",
+          "x": 720,
+          "y": 370,
+          "at_ms": 44172
+        },
+        {
+          "kind": "move",
+          "x": 720,
+          "y": 370,
+          "at_ms": 44219
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44219
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44500
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44547
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44657
+        },
+        {
+          "kind": "move",
+          "x": 720,
+          "y": 370,
+          "at_ms": 44719
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44719
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44828
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 720,
+          "y": 370,
+          "at_ms": 44922
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 720,
+          "y": 370,
+          "at_ms": 45000
+        },
+        {
+          "kind": "move",
+          "x": 720,
+          "y": 370,
+          "at_ms": 45078
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 720,
+          "y": 370,
+          "at_ms": 45078
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 720,
+          "y": 370,
+          "at_ms": 45172
+        },
+        {
+          "kind": "move",
+          "x": 718,
+          "y": 371,
+          "at_ms": 45547
+        },
+        {
+          "kind": "move",
+          "x": 717,
+          "y": 372,
+          "at_ms": 45610
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 46907
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 47000
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 47844
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 48563
+        },
+        {
+          "kind": "move",
+          "x": 721,
+          "y": 371,
+          "at_ms": 49344
+        },
+        {
+          "kind": "move",
+          "x": 723,
+          "y": 371,
+          "at_ms": 49407
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 363,
+          "at_ms": 49469
+        },
+        {
+          "kind": "move",
+          "x": 755,
+          "y": 350,
+          "at_ms": 49532
+        },
+        {
+          "kind": "move",
+          "x": 758,
+          "y": 343,
+          "at_ms": 49594
+        },
+        {
+          "kind": "move",
+          "x": 741,
+          "y": 351,
+          "at_ms": 49657
+        },
+        {
+          "kind": "move",
+          "x": 734,
+          "y": 354,
+          "at_ms": 49719
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 355,
+          "at_ms": 49782
+        },
+        {
+          "kind": "move",
+          "x": 743,
+          "y": 360,
+          "at_ms": 49844
+        },
+        {
+          "kind": "move",
+          "x": 750,
+          "y": 365,
+          "at_ms": 49907
+        },
+        {
+          "kind": "move",
+          "x": 749,
+          "y": 365,
+          "at_ms": 50297
+        },
+        {
+          "kind": "move",
+          "x": 747,
+          "y": 365,
+          "at_ms": 50407
+        },
+        {
+          "kind": "move",
+          "x": 741,
+          "y": 366,
+          "at_ms": 50469
+        },
+        {
+          "kind": "move",
+          "x": 738,
+          "y": 367,
+          "at_ms": 50532
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 368,
+          "at_ms": 50594
+        },
+        {
+          "kind": "move",
+          "x": 734,
+          "y": 368,
+          "at_ms": 50657
+        },
+        {
+          "kind": "move",
+          "x": 734,
+          "y": 368,
+          "at_ms": 50797
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 734,
+          "y": 368,
+          "at_ms": 50797
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 734,
+          "y": 368,
+          "at_ms": 50875
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 734,
+          "y": 368,
+          "at_ms": 50938
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 734,
+          "y": 368,
+          "at_ms": 51047
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 51063
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 51110
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51110
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51203
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51282
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51360
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 51438
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51438
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51532
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51594
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51703
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 51766
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51766
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51860
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 51938
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52032
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 52110
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52110
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52188
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52266
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52375
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 369,
+          "at_ms": 52407
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52407
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 369,
+          "at_ms": 52532
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 53860
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 53985
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 54688
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 55594
+        },
+        {
+          "kind": "move",
+          "x": 734,
+          "y": 369,
+          "at_ms": 56172
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 369,
+          "at_ms": 56250
+        },
+        {
+          "kind": "move",
+          "x": 738,
+          "y": 368,
+          "at_ms": 56313
+        },
+        {
+          "kind": "move",
+          "x": 741,
+          "y": 367,
+          "at_ms": 56375
+        },
+        {
+          "kind": "move",
+          "x": 744,
+          "y": 366,
+          "at_ms": 56438
+        },
+        {
+          "kind": "move",
+          "x": 746,
+          "y": 365,
+          "at_ms": 56500
+        },
+        {
+          "kind": "move",
+          "x": 744,
+          "y": 365,
+          "at_ms": 56672
+        },
+        {
+          "kind": "move",
+          "x": 740,
+          "y": 365,
+          "at_ms": 56735
+        },
+        {
+          "kind": "move",
+          "x": 739,
+          "y": 365,
+          "at_ms": 57000
+        },
+        {
+          "kind": "move",
+          "x": 739,
+          "y": 365,
+          "at_ms": 57032
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 739,
+          "y": 365,
+          "at_ms": 57032
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 739,
+          "y": 365,
+          "at_ms": 57110
+        },
+        {
+          "kind": "move",
+          "x": 737,
+          "y": 365,
+          "at_ms": 57125
+        },
+        {
+          "kind": "move",
+          "x": 737,
+          "y": 365,
+          "at_ms": 57172
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 737,
+          "y": 365,
+          "at_ms": 57172
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 737,
+          "y": 365,
+          "at_ms": 57266
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 737,
+          "y": 365,
+          "at_ms": 57344
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 737,
+          "y": 365,
+          "at_ms": 57422
+        },
+        {
+          "kind": "move",
+          "x": 736,
+          "y": 365,
+          "at_ms": 57438
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 365,
+          "at_ms": 57500
+        },
+        {
+          "kind": "move",
+          "x": 735,
+          "y": 365,
+          "at_ms": 57516
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 735,
+          "y": 365,
+          "at_ms": 57516
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 735,
+          "y": 365,
+          "at_ms": 57594
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 366,
+          "at_ms": 57610
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 366,
+          "at_ms": 57672
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 57672
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 57766
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 57844
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 57922
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 366,
+          "at_ms": 58000
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58000
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58110
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58172
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58297
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 366,
+          "at_ms": 58344
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58344
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58485
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58547
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58688
+        },
+        {
+          "kind": "move",
+          "x": 733,
+          "y": 366,
+          "at_ms": 58735
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": true,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58735
+        },
+        {
+          "kind": "button",
+          "button": "left",
+          "down": false,
+          "x": 733,
+          "y": 366,
+          "at_ms": 58860
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 61047
+        },
+        {
+          "kind": "key",
+          "vk": 90,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 61188
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 62032
+        },
+        {
+          "kind": "key",
+          "vk": 39,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 66172
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": true,
+          "at_ms": 66360
+        },
+        {
+          "kind": "key",
+          "vk": 38,
+          "scan": 0,
+          "extended": true,
+          "down": false,
+          "at_ms": 66469
+        },
+        {
+          "kind": "key",
+          "vk": 112,
+          "scan": 0,
+          "extended": false,
+          "down": true,
+          "at_ms": 68422
+        },
+        {
+          "kind": "key",
+          "vk": 112,
+          "scan": 0,
+          "extended": false,
+          "down": false,
+          "at_ms": 68563
+        }
+      ],
+      "baseline": {
+        "width": 1920,
+        "height": 1080,
+        "dpi": 96
+      }
+    },
+    {
+      "id": "d00b34d2-b1a6-4f0a-ba12-cdb7adfd2c42",
+      "name": "洗怪怪",
+      "kind": "fixed",
+      "steps": [
+        {
+          "kind": "click",
+          "delay_ms": 500,
+          "x": 1175,
+          "y": 626,
+          "hold_ms": 50,
+          "gap_ms": 100
+        },
+        {
+          "kind": "click",
+          "delay_ms": 500,
+          "x": 917,
+          "y": 592,
+          "hold_ms": 50,
+          "gap_ms": 100
+        }
+      ],
+      "baseline": {
+        "width": 1920,
+        "height": 1080,
+        "dpi": 96
+      }
+    }
+  ]
+}

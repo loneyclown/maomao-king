@@ -1,0 +1,10 @@
+{
+  "client_sha256": "4362d987983cdb1867fdef5eddb652fab73d6b258b77b17b835f404ffa9d5e1f",
+  "observed_date": "2026-11-14",
+  "scope": "当前在线角色的一次只读复读；未验证切换角色或重启",
+  "user_vtable_rva": "0x8415c50",
+  "name_offset": "0x4ef",
+  "name_size": 13,
+  "name": "林雨霞",
+  "raw_hex": "aa4cab42c1f800000000000000"
+}

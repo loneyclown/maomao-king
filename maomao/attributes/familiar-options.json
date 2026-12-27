@@ -1,0 +1,417 @@
+{
+  "version": 1,
+  "sampled_at": "2026-11-18",
+  "client_sha256": "4362d987983cdb1867fdef5eddb652fab73d6b258b77b17b835f404ffa9d5e1f",
+  "grade_code": 4,
+  "scope": "客户端词条定义；服务器实际投放、概率及重复限制未验证。",
+  "source_rvas": {
+    "normal_map": "0x9A26598",
+    "special_map": "0x9A265A0",
+    "lookup": "0x681A7D0",
+    "familiar_window": "0x99EFFC0",
+    "cube_target_offset": "0x13A8",
+    "option_offsets": [
+      "0x2E",
+      "0x30",
+      "0x32"
+    ]
+  },
+  "options": [
+    {
+      "id": 40001,
+      "normal": "STR : +20",
+      "special": "STR : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 1
+    },
+    {
+      "id": 40002,
+      "normal": "DEX : +20",
+      "special": "DEX : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 2
+    },
+    {
+      "id": 40003,
+      "normal": "INT : +20",
+      "special": "INT : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 3
+    },
+    {
+      "id": 40004,
+      "normal": "LUK : +20",
+      "special": "LUK : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 4
+    },
+    {
+      "id": 40005,
+      "normal": "MaxHP : +300",
+      "special": "MaxHP : +500",
+      "special_override": true,
+      "normal_value": 300,
+      "special_value": 500,
+      "stat_type": 6
+    },
+    {
+      "id": 40006,
+      "normal": "MaxMP : +300",
+      "special": "MaxMP : +500",
+      "special_override": true,
+      "normal_value": 300,
+      "special_value": 500,
+      "stat_type": 7
+    },
+    {
+      "id": 40007,
+      "normal": "STR : +20",
+      "special": "STR : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 1
+    },
+    {
+      "id": 40008,
+      "normal": "DEX : +20",
+      "special": "DEX : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 2
+    },
+    {
+      "id": 40009,
+      "normal": "INT : +20",
+      "special": "INT : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 3
+    },
+    {
+      "id": 40010,
+      "normal": "LUK : +20",
+      "special": "LUK : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 4
+    },
+    {
+      "id": 40011,
+      "normal": "物理攻擊力 : +20",
+      "special": "物理攻擊力 : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 14
+    },
+    {
+      "id": 40012,
+      "normal": "魔法攻擊力 : +20",
+      "special": "魔法攻擊力 : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 15
+    },
+    {
+      "id": 40013,
+      "normal": "防禦力 : +300",
+      "special": "防禦力 : +300",
+      "special_override": false,
+      "normal_value": 300,
+      "special_value": 300,
+      "stat_type": 16
+    },
+    {
+      "id": 40014,
+      "normal": "防禦力 : +300",
+      "special": "防禦力 : +300",
+      "special_override": false,
+      "normal_value": 300,
+      "special_value": 300,
+      "stat_type": 16
+    },
+    {
+      "id": 40015,
+      "normal": "爆擊機率 : +20%",
+      "special": "爆擊機率 : +25%",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 30
+    },
+    {
+      "id": 40016,
+      "normal": "最終傷害 : +20%",
+      "special": "最終傷害 : +25%",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 59
+    },
+    {
+      "id": 40017,
+      "normal": "全屬性 : +20",
+      "special": "全屬性 : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 5
+    },
+    {
+      "id": 40018,
+      "normal": "4秒內恢復20 HP",
+      "special": "4秒內恢復20 HP",
+      "special_override": false,
+      "normal_value": 20,
+      "special_value": 20,
+      "stat_type": 35
+    },
+    {
+      "id": 40019,
+      "normal": "4秒內恢復20 MP",
+      "special": "4秒內恢復20 MP",
+      "special_override": false,
+      "normal_value": 20,
+      "special_value": 20,
+      "stat_type": 36
+    },
+    {
+      "id": 40020,
+      "normal": "STR : +14%",
+      "special": "STR : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 18
+    },
+    {
+      "id": 40021,
+      "normal": "DEX : +14%",
+      "special": "DEX : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 19
+    },
+    {
+      "id": 40022,
+      "normal": "INT : +14%",
+      "special": "INT : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 20
+    },
+    {
+      "id": 40023,
+      "normal": "LUK : +14%",
+      "special": "LUK : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 21
+    },
+    {
+      "id": 40024,
+      "normal": "MaxHP : +14%",
+      "special": "MaxHP : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 22
+    },
+    {
+      "id": 40025,
+      "normal": "MaxMP : +14%",
+      "special": "MaxMP : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 23
+    },
+    {
+      "id": 40026,
+      "normal": "全屬性 : +20",
+      "special": "全屬性 : +25",
+      "special_override": true,
+      "normal_value": 20,
+      "special_value": 25,
+      "stat_type": 5
+    },
+    {
+      "id": 40027,
+      "normal": "全屬性 : +10%",
+      "special": "全屬性 : +12%",
+      "special_override": true,
+      "normal_value": 10,
+      "special_value": 12,
+      "stat_type": 60
+    },
+    {
+      "id": 40028,
+      "normal": "物理攻擊力 : +14%",
+      "special": "物理攻擊力 : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 26
+    },
+    {
+      "id": 40029,
+      "normal": "魔法攻擊力 : +14%",
+      "special": "魔法攻擊力 : +20%",
+      "special_override": true,
+      "normal_value": 14,
+      "special_value": 20,
+      "stat_type": 27
+    },
+    {
+      "id": 40030,
+      "normal": "防禦力 : +14%",
+      "special": "防禦力 : +14%",
+      "special_override": false,
+      "normal_value": 14,
+      "special_value": 14,
+      "stat_type": 28
+    },
+    {
+      "id": 40031,
+      "normal": "防禦力 : +14%",
+      "special": "防禦力 : +14%",
+      "special_override": false,
+      "normal_value": 14,
+      "special_value": 14,
+      "stat_type": 28
+    },
+    {
+      "id": 40032,
+      "normal": "攻擊時有3%機率恢復50 HP",
+      "special": "攻擊時有3%機率恢復50 HP",
+      "special_override": false,
+      "normal_value": 50,
+      "special_value": 50,
+      "stat_type": 8
+    },
+    {
+      "id": 40033,
+      "normal": "攻擊時有3%機率恢復50 MP",
+      "special": "攻擊時有3%機率恢復50 MP",
+      "special_override": false,
+      "normal_value": 50,
+      "special_value": 50,
+      "stat_type": 9
+    },
+    {
+      "id": 40034,
+      "normal": "攻擊時有12% 機率發動 3 級的中毒效果",
+      "special": "攻擊時有12% 機率發動 3 級的中毒效果",
+      "special_override": false,
+      "normal_value": 1000,
+      "special_value": 1000,
+      "stat_type": 44
+    },
+    {
+      "id": 40035,
+      "normal": "攻擊時有12% 機率發動 3 級的暈眩效果",
+      "special": "攻擊時有12% 機率發動 3 級的暈眩效果",
+      "special_override": false,
+      "normal_value": 1001,
+      "special_value": 1001,
+      "stat_type": 44
+    },
+    {
+      "id": 40036,
+      "normal": "攻擊時有12% 機率發動 3 級的緩慢效果",
+      "special": "攻擊時有12% 機率發動 3 級的緩慢效果",
+      "special_override": false,
+      "normal_value": 1002,
+      "special_value": 1002,
+      "stat_type": 44
+    },
+    {
+      "id": 40037,
+      "normal": "攻擊時有12% 機率發動 3 級的闇黑效果",
+      "special": "攻擊時有12% 機率發動 3 級的闇黑效果",
+      "special_override": false,
+      "normal_value": 1003,
+      "special_value": 1003,
+      "stat_type": 44
+    },
+    {
+      "id": 40038,
+      "normal": "攻擊時有12% 機率發動 3 級的冰結效果",
+      "special": "攻擊時有12% 機率發動 3 級的冰結效果",
+      "special_override": false,
+      "normal_value": 1004,
+      "special_value": 1004,
+      "stat_type": 44
+    },
+    {
+      "id": 40039,
+      "normal": "攻擊時有12% 機率發動 3 級的封印效果",
+      "special": "攻擊時有12% 機率發動 3 級的封印效果",
+      "special_override": false,
+      "normal_value": 1005,
+      "special_value": 1005,
+      "stat_type": 44
+    },
+    {
+      "id": 40040,
+      "normal": "無視怪物防禦率 : +45%",
+      "special": "無視怪物防禦率 : +50%",
+      "special_override": true,
+      "normal_value": 45,
+      "special_value": 50,
+      "stat_type": 40
+    },
+    {
+      "id": 40041,
+      "normal": "依照角色攻擊力的 90%來追加萌獸的攻擊力",
+      "special": "依照角色攻擊力的 90%來追加萌獸的攻擊力",
+      "special_override": false,
+      "normal_value": 90,
+      "special_value": 90,
+      "stat_type": 56
+    },
+    {
+      "id": 40042,
+      "normal": "依照角色全部屬性的 90%來追加萌獸的攻擊力  ",
+      "special": "依照角色全部屬性的 90%來追加萌獸的攻擊力  ",
+      "special_override": false,
+      "normal_value": 90,
+      "special_value": 90,
+      "stat_type": 57
+    },
+    {
+      "id": 40043,
+      "normal": "加持技能持續時間 : +50%",
+      "special": "加持技能持續時間 : +55%",
+      "special_override": true,
+      "normal_value": 50,
+      "special_value": 55,
+      "stat_type": 58
+    },
+    {
+      "id": 40044,
+      "normal": "依照被動技能 2 來增加",
+      "special": "依照被動技能 2 來增加",
+      "special_override": true,
+      "normal_value": 2,
+      "special_value": 2,
+      "stat_type": 54
+    }
+  ]
+}

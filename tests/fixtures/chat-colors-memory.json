@@ -1,0 +1,10 @@
+{
+  "source": "2026-11-13 live chat objects, compared with user screenshot; only colour fields retained",
+  "cases": [
+    {"channel": 6, "background_argb": "00000000", "font_argb": "ffbbbbbb", "foreground": "#bbbbbbff", "background": "#00000000"},
+    {"channel": 1, "background_argb": "00000000", "font_argb": "ffff9900", "foreground": "#ff9900ff", "background": "#00000000"},
+    {"channel": 21, "background_argb": "00000000", "font_argb": "ffffff00", "foreground": "#ffff00ff", "background": "#00000000"},
+    {"channel": 13, "background_argb": "ccffbfdd", "font_argb": "ff770042", "foreground": "#770042ff", "background": "#ffbfddcc"},
+    {"channel": 56, "background_argb": "ff99cc33", "font_argb": "ff000000", "foreground": "#000000ff", "background": "#99cc33ff"}
+  ]
+}

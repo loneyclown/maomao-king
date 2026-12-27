@@ -1,0 +1,13 @@
+
+psutil>=6,<8
+PyAutoGUI==0.9.54
+pywin32
+pywinauto==0.6.9
+Pillow>=10,<13
+opencv-python>=4.10,<5
+onnxocr-ppocrv5[onnx]==0.0.22
+pywebview==6.2.1
+websocket-client>=1.8,<2
+regex==2026.9.10
+opencc-python-reimplemented==0.1.7
+cryptography>=44,<48

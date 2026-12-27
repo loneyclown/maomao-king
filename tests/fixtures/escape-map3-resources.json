@@ -1,0 +1,47 @@
+{
+  "captured_at": "2026-11-13T15:41:14.989127+08:00",
+  "map_id": 921160500,
+  "map_name": "最後的陷阱",
+  "entry": {
+    "map_id": 921160500,
+    "region": "隱藏地圖",
+    "map_name": "最後的陷阱",
+    "x": 55,
+    "y": 165
+  },
+  "portal": {
+    "pn": "next00",
+    "pt": 7,
+    "horizontalImpact": 0,
+    "tn": "",
+    "x": 213,
+    "y": -1570,
+    "tm": 999999999,
+    "script": "prisonBreak_next",
+    "hideTooltip": 0,
+    "onlyOnce": 0,
+    "delay": 0
+  },
+  "platform": {
+    "x1": 39,
+    "y1": -1568,
+    "x2": 333,
+    "y2": -1568,
+    "prev": 0,
+    "next": 154,
+    "piece": 23
+  },
+  "goal": {
+    "pn": "goal00",
+    "pt": 9,
+    "horizontalImpact": 0,
+    "tn": "",
+    "x": 104,
+    "y": -1607,
+    "tm": 999999999,
+    "script": "prison_5stage",
+    "hideTooltip": 0,
+    "onlyOnce": 1,
+    "delay": 0
+  }
+}

@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>动作</title><link rel="stylesheet" href="ui.css"><link rel="stylesheet" href="attributes.css"><link rel="stylesheet" href="actions.css"></head>
+<body><header class="app-header"><div class="brand">动作</div><div class="row"><button id="stop-all" class="danger">停止动作</button><button id="close-module">关闭</button></div></header>
+<div class="module-top"><div class="row settings-tabs"><button id="tab-fixed" aria-pressed="true">固定动作</button><button id="tab-recorded" aria-pressed="false">录制动作</button><button id="tab-recovery" aria-pressed="false">登入后恢复</button></div>
+<details><summary>目标游戏窗口</summary><div class="row connection"><label class="grow">游戏 EXE<input id="game-exe"></label><button id="choose-exe">选择</button><button id="save-exe">保存</button></div></details>
+<p id="task-status" role="status">未运行</p><p id="notice" class="notice" role="status"></p></div>
+<main>
+<section id="fixed-page"><div class="head"><h1>固定动作</h1><button id="new-fixed" class="primary">新建固定动作</button></div><div id="fixed-list"></div></section>
+<section id="recorded-page" hidden><div class="head"><div><h1>录制动作</h1><p>激活游戏后倒数 3 秒，录制完整键鼠过程，F8 结束。</p></div><button id="new-recording" class="primary">开始录制</button></div><p id="record-state" role="status"></p><button id="finish-recording">结束录制</button><div id="recorded-list"></div></section>
+<section id="recovery-page" hidden>
+<label class="check"><input id="recovery-enabled" type="checkbox">启用登入后的恢复顺序</label>
+<div class="form-grid"><label>登入成功后等待（秒）<input id="recovery-delay" type="number" min="0" max="600" value="5"></label></div>
+<p>按下面的顺序执行。选择洗属性脚本时，从重新识别属性开始继续，并保留已完成的轮数。</p>
+<div id="recovery-list"></div><div class="row"><button id="add-recovery-action">添加动作</button><button id="add-recovery-script">添加脚本</button><button id="save-recovery" class="primary">保存恢复设置</button></div>
+<p class="muted">Ctrl+Alt+F10 全局急停并暂停后续恢复；F8 仅结束录制。重新保存恢复设置或手动启动任务可再次启用。</p>
+</section></main>
+<dialog id="action-dialog" class="editor wide" aria-labelledby="action-title">
+<header class="dialog-header"><h2 id="action-title">动作</h2><button id="action-close">关闭</button></header>
+<div class="dialog-body"><label>名称<input id="action-name"></label><p id="action-baseline"></p><div id="steps"></div><button id="add-step">添加一步</button></div>
+<footer class="dialog-footer"><p data-notice class="notice" role="status"></p><button id="action-save" class="primary">保存动作</button></footer></dialog>
+
+<script src="webview.js"></script><script src="screenshot-selection.js"></script><script src="ocr-preview.js"></script><script src="actions.js"></script></body></html>

@@ -1,0 +1,31 @@
+{
+  "source": "2026-11-15 live read-only NPC dialog sample; no input sent",
+  "dialog_type": 0,
+  "rows": [
+    {
+      "kind": 0,
+      "text": "目前沒有可澆水的作物！",
+      "rect": [
+        8,
+        12,
+        132,
+        12
+      ],
+      "selection_id": -1,
+      "text_cp950_hex": "a5d8ab65a853a6b3a569bce5a4f4aabaa740aaaba149"
+    },
+    {
+      "kind": 0,
+      "text": "（可能都在冷卻中、已成熟或花盆為空）",
+      "rect": [
+        8,
+        30,
+        216,
+        12
+      ],
+      "selection_id": -1,
+      "text_cp950_hex": "a15da569afe0b3a3a662a74eab6fa4a4a142a477a6a8bcf4a9ceaae1acd6acb0aac5a15e"
+    }
+  ],
+  "expected_text": "目前沒有可澆水的作物！\n（可能都在冷卻中、已成熟或花盆為空）"
+}

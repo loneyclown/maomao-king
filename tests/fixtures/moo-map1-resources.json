@@ -1,0 +1,24 @@
+{
+  "map_id": 867155900,
+  "captured_at": "2026-11-15T10:36:15.834123+08:00",
+  "source_file": "cache\\map-867155900-20261115\\resources-103615.json",
+  "portal": {
+    "pn": "NextPortal",
+    "pt": 7,
+    "horizontalImpact": 0,
+    "tn": "",
+    "x": 6387,
+    "y": 65,
+    "tm": 999999999,
+    "script": "PL_MooPQ_Next"
+  },
+  "platform": {
+    "x1": 6305,
+    "y1": 72,
+    "x2": 6689,
+    "y2": 72,
+    "prev": 163,
+    "next": 0,
+    "piece": 3
+  }
+}

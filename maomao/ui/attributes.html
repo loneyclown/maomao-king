@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>洗属性</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="attributes.css">
+</head>
+<body>
+<header class="app-header"><div class="brand">洗属性</div><div class="row"><button id="reload">重新读取</button><button id="close-module">关闭</button></div></header>
+<div class="module-top">
+  <div class="row settings-tabs" role="group" aria-label="模块页面"><button id="tab-library" aria-pressed="true">词条库</button><button id="tab-presets" aria-pressed="false">匹配规则</button><button id="tab-scripts" aria-pressed="false">洗属性脚本</button></div>
+  <details><summary>识别窗口设置</summary><div class="row connection"><label class="grow">游戏 EXE<input id="game-exe"></label><button id="choose-exe">选择</button><button id="save-exe">保存</button></div></details>
+  <p id="notice" class="notice" role="status"></p>
+</div>
+<main>
+<section id="library-page">
+  <div class="head"><div><h1>词条库</h1><p id="template-count"></p></div><div class="row"><button id="scan-library">框选识别添加</button><button id="new-template" class="primary">新增词条</button></div></div>
+  <div class="row library-types"><label>类型<select id="library-type"><option value="">全部类型</option></select></label><button id="new-type">新增类型</button></div>
+  <p id="familiar-catalog-note" class="muted" hidden>怪怪等级4：44个编号归并为37种显示词条；普通／特殊数值可在词条参考信息中查看。来自2026-11-18客户端采样，服务器投放、概率及重复限制未验证。</p>
+  <div class="table-scroll"><table><thead><tr><th>名称</th><th>类型</th><th>格式</th><th>模板内容／参考信息</th><th>操作</th></tr></thead><tbody id="template-list"></tbody></table></div>
+</section>
+<section id="presets-page" hidden>
+  <div class="head"><div><h1>匹配规则</h1><p>每个条件组中的词条可以任选命中，每行最多用于一个名额。</p></div><button id="new-preset" class="primary">新增规则</button></div>
+  <div id="preset-list"></div>
+</section>
+<section id="scripts-page" hidden>
+<div class="head"><div><h1>洗属性脚本</h1><p id="script-status">未运行</p></div><div class="row"><button id="script-resume-cube" hidden>恢复洗怪怪</button><button id="script-stop" class="danger">停止脚本</button><button id="new-script" class="primary">新建脚本</button></div></div>
+<p>先判断当前属性，不达标时执行所选动作。内置怪怪方块直接读取内存。</p><div id="script-list"></div>
+</section>
+</main>
+
+<dialog id="template-dialog" aria-labelledby="template-title" class="editor">
+  <header class="dialog-header"><h2 id="template-title">词条</h2><button id="template-close">关闭</button></header>
+  <div class="dialog-body stack">
+    <label>名称<input id="template-name"></label>
+    <label>类型<select id="template-type"></select></label>
+    <label>格式<select id="template-kind"><option value="template">模板</option><option value="regex">正则</option></select></label>
+    <label>内容<textarea id="template-text" rows="3" placeholder="STR : {数值}%"></textarea></label>
+    <p>用 {数值}、{数值2} 等占位符提取数字。正则格式也支持这些占位符。</p>
+    <label>其他写法（每行一条，可选）<textarea id="template-variants" rows="3"></textarea></label>
+    <div id="template-reference"></div>
+  </div>
+  <footer class="dialog-footer"><p class="notice" data-notice role="status"></p><button id="template-save" class="primary">保存词条</button></footer>
+</dialog>
+
+<dialog id="type-dialog" aria-labelledby="type-title" class="editor">
+  <header class="dialog-header"><h2 id="type-title">新增词条类型</h2><button id="type-close">关闭</button></header>
+  <div class="dialog-body"><label>类型名称<input id="type-name" maxlength="80"></label></div>
+  <footer class="dialog-footer"><p class="notice" data-notice role="status"></p><button id="type-save" class="primary">保存类型</button></footer>
+</dialog>
+
+<dialog id="rule-dialog" aria-labelledby="rule-title" class="editor wide">
+  <header class="dialog-header"><h2 id="rule-title">匹配规则</h2><button id="rule-close">关闭</button></header>
+  <div id="rule-body" class="dialog-body">
+    <div class="form-grid">
+      <label>名称<input id="rule-name"></label>
+      <label>规则方式<select id="rule-kind"><option value="template">词条条件</option><option value="text">文字／正则</option></select></label>
+      <label>最低 OCR 分数<input id="rule-confidence" type="number" min="0" max="1" step=".01"></label>
+    </div>
+    <div id="rule-config"></div>
+      <section id="legacy-premium" class="preview-block" aria-labelledby="premium-title" hidden>
+        <h2 id="premium-title">极品属性组</h2>
+        <p>普通规则未命中时，任意一个极品组单独满足命中行数即可达标。</p>
+        <div id="premium-config"></div>
+      </section>
+    <section class="preview-block"><div class="head"><h2>识别预览</h2><button id="test-rule">框选区域并测试</button></div><p id="rule-region"></p><div id="rule-preview"><p>框选后显示 OCR 原文与匹配结果。</p></div></section>
+  </div>
+  <footer class="dialog-footer"><p class="notice" data-notice role="status"></p><button id="rule-save" class="primary">保存规则</button></footer>
+</dialog>
+
+
+
+<dialog id="scan-dialog" aria-labelledby="scan-title" class="editor wide">
+  <header class="dialog-header"><h2 id="scan-title">确认识别词条</h2><button id="scan-close">关闭</button></header>
+  <div class="dialog-body"><p>勾选需要的行，核对名称和模板内容后加入词条库。</p><div id="scan-ocr-preview"></div><div id="scan-candidates"></div></div>
+  <footer class="dialog-footer"><p class="notice" data-notice role="status"></p><button id="scan-add" class="primary">加入词条库</button></footer>
+</dialog>
+<dialog id="script-dialog" class="editor" aria-labelledby="script-title">
+<header class="dialog-header"><h2 id="script-title">洗属性脚本</h2><button id="script-close">关闭</button></header>
+<div class="dialog-body stack"><label>名称<input id="script-name"></label>
+<label>循环动作<select id="script-action"></select></label><div><button id="script-manage-actions">管理动作</button></div>
+<fieldset class="script-match"><legend>匹配方案</legend><p>可多选，任意一个方案达标就停止。</p><div id="script-match"></div></fieldset>
+<p id="script-help">请先在匹配规则中测试并保存识别区域。</p>
+<div class="form-grid two"><label><span id="script-maximum-label">最多执行轮数</span><input id="script-maximum" type="number" min="1" max="1000000" value="1000"></label>
+<label id="script-settle-field">每轮动作后等待（毫秒）<input id="script-settle" type="number" min="0" max="600000" value="500"></label>
+<label id="script-invalid-field">无法判断时等待上限（秒）<input id="script-invalid" type="number" min="1" max="300" value="30"></label></div>
+<div id="script-cube" hidden><p>运行前打开怪怪属性重设面板并拖入目标即可。脚本使用后台空格，无需选点；运行中不要操作游戏，不要最小化。</p></div></div>
+<footer class="dialog-footer"><p data-notice class="notice" role="status"></p><button id="script-save" class="primary">保存脚本</button></footer></dialog>
+<script src="webview.js"></script><script src="screenshot-selection.js"></script>
+<script src="ocr-preview.js"></script><script src="attributes.js"></script>
+</body>
+</html>

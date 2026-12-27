@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>强混三次</title><link rel="stylesheet" href="ui.css">
+<style>
+#chaos-settings{border:0;padding:0;margin:0;display:grid;gap:8px}
+#chaos-settings .choice{display:flex;align-items:center;gap:8px}
+#chaos-settings input[type=checkbox]{width:18px;min-height:18px;height:18px;margin:0}
+#chaos-settings table{width:100%;border-spacing:4px}
+#logs{list-style:none;padding:0;margin:8px 0 0;max-height:240px;overflow:auto;font-size:13px;user-select:text}
+#logs li{border-top:1px solid #edf1f5;padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}
+#logs li.chaos-wait{padding-block:3px}
+</style></head>
+<body><header class="app-header"><div class="brand">强化 · 强混三次</div><button id="stop" class="danger">停止脚本</button></header>
+<main style="max-width:900px;margin:auto;padding:20px">
+<p id="notice" class="notice" role="status"></p>
+<section class="panel"><h1>属性门槛</h1>
+<fieldset id="chaos-settings" disabled><table><thead><tr><th>属性</th><th>单次最低值（0–18）</th><th>最终最低值（0–54）</th></tr></thead><tbody id="stats"></tbody></table>
+<p>0 表示该项不限。单次按成功后的增量，最终按三次累计。</p>
+<label>最大重刷轮数<input id="maximum" type="number" min="1" step="1"></label>
+<label class="choice"><input id="attack-swap" type="checkbox">物攻与魔攻可互换</label>
+<label class="choice"><input id="stat-swap" type="checkbox">四维属性可互换</label>
+<label class="choice"><input id="cumulative" type="checkbox">允许累计补足</label>
+<p>开启后，六项属性按累计值达到“单次最低值 × 成功次数”判断。例如门槛 10，三次累计须分别达到 10、20、30。第三次还须达到最终最低值。</p>
+<p>四维填一个 30，任意一项达到 30 即可。填两个 30，则需两项分别达到 30。</p>
+<div class="row actions"><button id="save" class="primary">保存设置</button><button id="run">启动内存版（3秒后）</button><button id="run-legacy">启动旧版（3秒后）</button></div></fieldset></section>
+<section class="panel"><p id="status" role="status">正在连接…</p><ol id="logs" class="runtime-log" tabindex="0" aria-label="强混运行日志"></ol></section>
+<p>先把目标装备放第一格，打开强混主页，已升级次数须为 0。六项属性、升级次数和卷轴数量从当前 NPC 对话内存读取。每次强混及还原前三种卷轴均须至少 1 张。</p>
+<p>内存版直接提交对话，无需保持游戏前台，不使用OCR、截图或键鼠。旧版保留原来的前台键鼠操作，两版共用上述设置。</p>
+<p>未达标时还原重刷，达到轮数上限保留当前属性。Ctrl+Alt+F10 全局停止。关闭页面后脚本继续运行。</p>
+</main><script src="webview.js"></script><script src="runtime-log.js"></script><script src="chaos.js"></script></body></html>

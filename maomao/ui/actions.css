@@ -1,0 +1,6 @@
+.step{border:1px solid var(--line);border-radius:9px;padding:12px;margin:10px 0}
+.step .form-grid{margin:10px 0 0}.step .head{margin:0}
+.key-capture{min-width:170px;min-height:38px;text-align:center;background:#f3f7fb}
+.key-capture.listening{border-color:#168d80;background:#e0f4ef;color:#115b50}
+.recovery-step{display:flex;align-items:end;gap:8px;background:white;padding:10px;border:1px solid var(--line);border-radius:9px;margin:8px 0}
+.recovery-step label{flex:1}.event-list{max-height:320px;overflow:auto;margin-top:10px}

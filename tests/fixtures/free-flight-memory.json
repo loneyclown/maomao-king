@@ -1,0 +1,34 @@
+{
+  "client_sha256": "4362d987983cdb1867fdef5eddb652fab73d6b258b77b17b835f404ffa9d5e1f",
+  "observed_duration_seconds": 20.047,
+  "chat_messages": [
+    {
+      "time": "2026-11-13T14:45:50.008442+08:00",
+      "elapsed": 32.078,
+      "sequence": 24779,
+      "channel": 5,
+      "text": "[系統] 自由飛行已開啟，持續 20 秒！",
+      "reset": false
+    }
+  ],
+  "samples": [
+    {
+      "time": "2026-11-13T14:45:18.093682+08:00",
+      "value": 0,
+      "source": 0,
+      "raw": "6e40f8d803c2c776866fda91b4c22f0d157e69a0aa8f256e"
+    },
+    {
+      "time": "2026-11-13T14:45:50.008442+08:00",
+      "value": 1,
+      "source": 30021237,
+      "raw": "5be67cf132e78bd7e46fea8999803c1db7b4e7603b402406"
+    },
+    {
+      "time": "2026-11-13T14:46:10.053503+08:00",
+      "value": 0,
+      "source": 0,
+      "raw": "66428e2313721c31a68fe58d59767db4b2eba3cde46f1a6e"
+    }
+  ]
+}

@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>冒冒大王</title>
+<link rel="stylesheet" href="ui.css">
+<link rel="stylesheet" href="dashboard.css">
+<link rel="stylesheet" href="character-overview.css">
+</head>
+<body class="dashboard">
+<header class="app-header">
+  <div class="brand">冒冒大王</div>
+  <nav aria-label="模块管理">
+    <button id="open-attributes" data-command>洗属性</button>
+    <button id="open-trade" data-command>跑商</button>
+    <button id="open-party" data-command>组队脚本</button>
+    <button id="open-familiar" data-command>怪怪</button>
+    <button id="more-toggle" popovertarget="header-more" aria-label="更多模块与工具">更多 ▾</button>
+    <div id="header-more" popover="auto" aria-label="更多模块与工具">
+      <section aria-labelledby="more-modules"><h2 id="more-modules">其他模块</h2><div class="more-items">
+        <button id="open-actions" data-command>动作</button>
+        <button id="open-chaos" data-command>强混三次</button>
+        <button id="open-daily" data-command>日常</button>
+        <button id="open-garden" data-command>种菜</button>
+        <button id="open-mystery-shop" data-command>神秘商店</button>
+      </div></section>
+      <section aria-labelledby="more-settings"><h2 id="more-settings">设置与记录</h2><div class="more-items">
+        <button id="open-boss-drops" data-command>BOSS掉落台账</button>
+        <button id="open-memory">内存设置</button>
+        <button id="open-notifications" data-command>QQ 通知</button>
+        <button id="open-updates">检查更新</button>
+      </div></section>
+      <section aria-labelledby="more-tools"><h2 id="more-tools">调试工具</h2><div class="more-items">
+        <button id="open-menu-pointer">菜单指针</button>
+        <button id="open-memory-test">内存测试</button>
+        <button id="open-app-log">打开运行日志</button>
+      </div></section>
+    </div>
+  </nav>
+</header>
+<section class="home-toolbar">
+  <div class="head">
+    <p id="running-summary" role="status" tabindex="0">正在连接模块…</p>
+    <div class="row"><button id="start-game" class="primary" data-command>启动游戏</button><button id="end-game" class="danger" data-command>结束游戏</button><button id="edit-home" aria-expanded="false">编辑首页</button><button id="stop-all" class="danger" data-command>全部停止（Ctrl+Alt+F10）</button></div>
+  </div>
+  <p id="game-status" class="muted" role="status" tabindex="0" hidden></p>
+  <p id="notice" class="notice" role="status" tabindex="0"></p>
+  <div id="clicker-control" class="row"><label><input id="clicker-enabled" type="checkbox" data-command>启用鼠标连点（F6 启停）</label><span id="clicker-state" role="status" class="muted" tabindex="0">已关闭</span></div>
+  <section id="layout-editor" hidden aria-label="首页布局编辑">
+    <p>拖动组件标题或使用前移／后移调整位置。按脚本显示的组件仅在编辑时全部展示。移除不停止任务，修改后请保存。</p>
+    <div id="widget-picker" class="row"></div>
+    <div class="row actions"><button id="save-layout" class="primary" data-command>保存布局</button><button id="reload-layout" data-command>放弃修改并重新读取</button><button id="reset-layout">恢复默认排列</button></div>
+  </section>
+</section>
+<button id="widget-window-pin" class="widget-popout" type="button" aria-label="置顶" title="置顶" aria-pressed="false" data-command hidden>📌</button>
+<main id="home-main" aria-label="首页小组件">
+  <div id="widget-grid"></div>
+  <p id="empty-home" hidden>当前没有适用的组件，可选择其他脚本或点击“编辑首页”添加。</p>
+</main>
+<section class="panel logs home-logs" aria-label="运行日志与游戏聊天">
+  <div class="head log-heading">
+    <div class="log-tabs" role="tablist" aria-label="日志类别"><button id="runtime-tab" role="tab" aria-selected="true" aria-controls="log-panel">运行日志</button><button id="chat-tab" role="tab" aria-selected="false" aria-controls="log-panel" tabindex="-1">游戏聊天</button></div>
+    <div class="row"><label id="log-source-label">来源<select id="log-source"></select></label><button id="expand-logs" type="button" aria-expanded="false" aria-controls="log-panel">放大日志</button><button id="open-logs-window" class="widget-popout" type="button" aria-label="在独立小窗打开日志" title="在独立小窗打开日志" data-command>↗</button></div>
+  </div>
+  <div id="log-panel" role="tabpanel" aria-labelledby="runtime-tab">
+  <div id="chat-controls" hidden>
+    <div class="row actions"><button id="chat-start" class="primary" data-command>开始读取聊天</button><button id="chat-stop" data-command>停止读取</button><button id="chat-clear" data-command>清空记录</button><button id="chat-folder" data-command>打开日志文件夹</button><label>消息类型<select id="chat-channel"><option value="">全部</option></select></label></div>
+    <p id="chat-status" role="status" tabindex="0">正在启动聊天监听…</p>
+    <p class="muted">界面显示最近 500 条，完整记录保存在 logs/chat.log。</p>
+  </div>
+  <ol id="home-events" class="runtime-log"><li>暂无运行记录</li></ol>
+  </div>
+</section>
+<dialog id="menu-pointer-dialog" aria-labelledby="menu-pointer-title">
+  <div class="head"><h2 id="menu-pointer-title">菜单指针</h2><button id="close-menu-pointer">关闭</button></div>
+  <div class="stack">
+    <p>读取当前对话框的普通文本和全部选项。指定目标后，通过方向键上／下选中，不按回车。</p>
+    <button id="menu-read">读取对话框</button>
+    <label>普通文本（可选中复制）<textarea id="menu-dialog-text" rows="4" readonly></textarea></label>
+    <p id="menu-current" role="status">尚未读取菜单</p>
+    <label>目标项目<select id="menu-target" size="6" aria-label="识别到的全部菜单选项"></select></label>
+    <div class="row actions"><button id="menu-select" class="primary" disabled>选中指定项目</button><button id="menu-stop" class="danger" disabled>停止当前任务</button><button id="menu-copy" disabled>复制列表</button></div>
+    <details id="menu-copy-details"><summary>查看可复制文本</summary><label>全部选项（可按 Ctrl+A、Ctrl+C 复制）<textarea id="menu-copy-text" rows="6" readonly></textarea></label></details>
+    <p id="menu-status" role="status"></p>
+    <p id="menu-notice" class="notice" role="alert"></p>
+    <p class="muted">游戏 EXE 沿用守护设置。与其他脚本共用执行队列及停止热键 Ctrl+Alt+F10；关闭此面板不停止任务。</p>
+  </div>
+</dialog>
+<dialog id="memory-test-dialog" aria-labelledby="memory-test-title">
+  <div class="head"><h2 id="memory-test-title">内存测试</h2><button id="close-memory-test">关闭并停止</button></div>
+  <div class="stack">
+    <div class="row actions"><button id="memory-test-start" class="primary">开始实时读取</button><button id="memory-test-stop" class="danger" disabled>停止测试</button></div>
+    <h3>游戏状态</h3>
+    <dl id="memory-test-character">
+      <div><dt>角色名称</dt><dd id="memory-test-character-name">未确认</dd></div>
+      <div><dt>所在地图</dt><dd id="memory-test-map">未确认</dd></div>
+      <div><dt>坐标</dt><dd id="memory-test-position">未确认</dd></div>
+      <div><dt>游戏客户区</dt><dd id="memory-test-client-size">未确认</dd></div>
+      <div><dt>窗口 DPI</dt><dd id="memory-test-dpi">未确认</dd></div>
+    </dl>
+    <p id="memory-test-window-error" class="muted" hidden></p>
+    <h3 id="memory-test-mobs-title">怪物与血条</h3>
+    <p id="memory-test-mobs-status" class="muted">尚未读取</p>
+    <div id="memory-test-boss-hp" hidden>
+      <strong id="memory-test-boss-name"></strong>
+      <span id="memory-test-boss-value"></span>
+      <progress id="memory-test-boss-bar" max="100" aria-label="Boss 顶部血条"></progress>
+    </div>
+    <div id="memory-test-mob-table" hidden>
+      <table aria-labelledby="memory-test-mobs-title">
+        <thead><tr><th scope="col">怪物 / 实例</th><th scope="col">坐标</th><th scope="col">血条</th></tr></thead>
+        <tbody id="memory-test-mobs"></tbody>
+      </table>
+    </div>
+    <h3>对话读取与提交</h3>
+    <p>实时读取 NPC 对话的正文、列表选项和按钮。实验提交可能执行购买、升级或还原等操作。每次点击只提交一次。</p>
+    <div class="row actions"><button id="memory-test-open-system" disabled>打开系统（后台）</button></div>
+    <p id="memory-test-context" class="muted">尚未读取对话</p>
+    <label>当前正文<textarea id="memory-test-text" rows="5" readonly></textarea></label>
+    <p id="memory-test-selection" role="status">当前选择：未确认</p>
+    <p id="memory-test-confirmation" role="status"></p>
+    <label id="memory-test-quantity-row" hidden>数量 <input id="memory-test-quantity" type="number" step="1" required></label>
+    <div id="memory-test-buttons" role="group" aria-label="当前对话选项"></div>
+    <p id="memory-test-message" role="status"></p>
+    <p id="memory-test-notice" class="notice" role="alert"></p>
+    <p class="muted">支持普通文本确认、是／否、数量输入和常见列表。只有当前模态栈顶、无额外确认回调的已适配结构可提交；禁用按钮或其它结构会显示原因。游戏 EXE 沿用守护设置，共用串行队列和 Ctrl+Alt+F10；关闭面板停止测试。实际提交仍属实验。</p>
+  </div>
+</dialog>
+<dialog id="daily-dialog" aria-labelledby="daily-title">
+  <div class="head"><h2 id="daily-title">日常</h2><div class="row"><button id="stop-daily" disabled>停止任务</button><button id="close-daily" autofocus>关闭</button></div></div>
+  <div id="daily-task-list">
+  <section class="panel daily-task" aria-labelledby="daily-ring-title">
+    <h3 id="daily-ring-title">環球跑環</h3>
+    <p>材料够就交任务并接下一环，材料不足就重置。可完成次数用完，或重置用完仍缺材料时，结束并关闭游戏对话。</p>
+    <div class="head daily-task-footer">
+      <p id="daily-ring-status" role="status">正在读取任务状态…</p>
+      <button id="start-daily-ring" class="primary" data-command disabled>开始跑环</button>
+    </div>
+    <p id="daily-notice" class="notice" role="alert"></p>
+  </section>
+  <section class="panel daily-task" aria-labelledby="arcane-park-title">
+    <h3 id="arcane-park-title">怪物公园·消滅的旅途</h3>
+    <p>副本内从当前关续跑，副本外自动从系统菜单进入。清空怪物后飞向出口。保持游戏在后台且未最小化。</p>
+    <div class="head daily-task-footer">
+      <p id="arcane-park-status" class="daily-task-status" role="status">正在读取任务状态…</p>
+      <button id="start-arcane-park" class="primary" data-command disabled>开始／继续</button>
+    </div>
+    <p id="arcane-park-notice" class="notice" role="alert"></p>
+  </section>
+  <section class="panel daily-task" aria-labelledby="extreme-park-ticket-title">
+    <h3 id="extreme-park-ticket-title">极限公园·打门票</h3>
+    <p>可从海邊岩石地帶副本内续跑。返回大厅后核对入场券增加。</p>
+    <div class="head daily-task-footer">
+      <p id="extreme-park-ticket-status" class="daily-task-status" role="status">正在读取任务状态…</p>
+      <button id="start-extreme-park-ticket" class="primary" data-command disabled>开始打门票</button>
+    </div>
+    <p id="extreme-park-ticket-notice" class="notice" role="alert"></p>
+  </section>
+  <section class="panel daily-task" aria-labelledby="extreme-park-title">
+    <h3 id="extreme-park-title">极限公园·打 Boss</h3>
+    <p>使用已有入场券后台进场。击杀 Boss 后走右侧光门并核验《每日手冊》。正场中 Boss 出现后，可单独飞到它附近。</p>
+    <div class="head daily-task-footer">
+      <p id="extreme-park-status" class="daily-task-status" role="status">正在读取任务状态…</p>
+      <div class="row">
+        <button id="locate-extreme-park-boss" data-command disabled>定位BOSS</button>
+        <button id="start-extreme-park" class="primary" data-command disabled>开始打 Boss</button>
+      </div>
+    </div>
+    <p id="extreme-park-notice" class="notice" role="alert"></p>
+  </section>
+  <section class="panel daily-task" aria-labelledby="heart-demons-title">
+    <h3 id="heart-demons-title">自动过心魔</h3>
+    <p>按游戏显示的剩余次数逐项进场并回城。</p>
+    <fieldset id="heart-demons-choices" class="row" aria-label="心魔选择" disabled></fieldset>
+    <div class="head daily-task-footer">
+      <p id="heart-demons-status" class="daily-task-status" role="status">正在读取任务状态…</p>
+      <button id="save-heart-demons" disabled>保存选择</button>
+      <button id="start-heart-demons" class="primary" disabled>开始挑战</button>
+    </div>
+    <p id="heart-demons-notice" class="notice" role="status"></p>
+  </section>
+  </div>
+  <section id="daily-log" aria-labelledby="daily-log-title">
+    <h3 id="daily-log-title">日常运行日志</h3>
+    <ol id="daily-events" tabindex="0" aria-labelledby="daily-log-title"><li>暂无运行记录</li></ol>
+  </section>
+</dialog>
+<dialog id="garden-dialog" aria-labelledby="garden-title">
+  <div class="head"><h2 id="garden-title">种菜配置</h2><button id="close-garden">关闭</button></div>
+  <div class="stack">
+    <label>种子 <select id="garden-seed" disabled></select></label>
+    <p class="muted">启动后立即巡检。收获成熟作物并补种空盆，种子不足时用游戏币补齐。之后按作物剩余时间自动再跑，可在首页「种菜」卡片停止。</p>
+    <div class="row actions"><button id="garden-save" disabled>保存设置</button><button id="garden-start" class="primary" disabled>保存并启动</button></div>
+    <p id="garden-notice" class="notice" role="status"></p>
+  </div>
+</dialog>
+<dialog id="update-dialog" aria-labelledby="update-title">
+  <div class="head"><h2 id="update-title">软件更新</h2><button id="close-updates">稍后再说</button></div>
+  <div class="stack">
+    <p id="update-version"></p>
+    <label>更新服务器地址<input id="update-url" type="url" autocomplete="off" placeholder="http://175.0.72.172:8765"></label>
+    <div class="row actions"><button id="update-save">保存地址</button><button id="update-check">检查更新</button></div>
+    <p class="muted">IP 变化后在这里填写新地址。关闭窗口不停止检查或下载；安装更新会停止当前任务，重启后请手动启动任务。</p>
+    <p id="update-message" role="status"></p>
+    <p id="update-notice" class="notice" role="alert"></p>
+    <pre id="update-notes"></pre>
+    <progress id="update-progress" max="1" value="0" hidden aria-label="更新包下载进度"></progress>
+    <div class="row actions"><button id="update-download" class="primary" hidden>下载安装包</button><button id="update-install" class="primary" hidden>停止任务并重启更新</button><button id="update-folder">打开安装包目录</button></div>
+    <p id="update-portable" class="muted" hidden>当前是便携版或源码运行，请下载后手动安装；自动替换暂仅支持安装版。</p>
+  </div>
+</dialog>
+<dialog id="notification-dialog" aria-labelledby="notification-title">
+  <div class="head"><h2 id="notification-title">QQ 任务结果通知</h2><button id="close-notifications">关闭</button></div>
+  <p id="notification-notice" class="notice" role="alert"></p>
+  <div class="stack">
+    <label class="row"><input id="notification-enabled" type="checkbox">启用 QQ 通知（任务、守护及交易平台）</label>
+    <label>SnowLuma 正向 WS 地址<input id="notification-url" placeholder="ws://127.0.0.1:3001/" autocomplete="off"></label>
+    <label>OneBot 访问令牌<input id="notification-token" type="password" autocomplete="new-password" placeholder="已保存时留空保留"></label>
+    <label>通知对象<select id="notification-type"><option value="private">私聊</option><option value="group">群聊</option></select></label>
+    <label>接收 QQ 号 / 群号<input id="notification-target" inputmode="numeric" autocomplete="off"></label>
+    <label id="notification-mention-label" hidden>@成员 QQ 号（可选）<input id="notification-mention" inputmode="numeric" autocomplete="off" placeholder="留空不艾特；填写群成员 QQ 号"></label>
+    <p id="notification-token-state"></p>
+    <div class="row actions"><button id="save-notifications" class="primary">保存设置</button><button id="test-notifications">发送测试通知</button></div>
+    <p id="notification-status" role="status"></p>
+    <p>先在 QQNT 登录，并启动 SnowLuma 正向 WS。这里填写 OneBot 令牌，不是 WebUI 密码。令牌在本机加密保存。</p>
+    <p>任务完成或异常中断，以及守护掉线、恢复登录成功或失败时发送通知；手动停止不发送。测试按钮会立即发消息到当前填写的对象，无需保存或启用。</p>
+    <p>开启「读取聊天」后，新采集到含「【交易平臺】」或「【交易平台】」的消息也会转发；启动时的历史消息不补发。</p>
+    <p>失败不自动重试；超时仍可能已送达。关闭程序时尚未发完的通知可能丢失。</p>
+  </div>
+</dialog>
+<dialog id="memory-dialog" aria-labelledby="memory-title">
+  <div class="head"><h2 id="memory-title">内存设置与详情</h2><button id="close-memory">关闭</button></div>
+<section id="memory-page">
+  <section class="panel stack">
+    <div class="head"><h1>内存助手</h1><span id="memory-status" class="badge">未启动</span></div>
+    <p>独立于守护运行。释放内存会收缩 MapleStory.exe 工作集，换页可能造成短暂卡顿。</p>
+    <p id="memory-summary" role="status">正在读取…</p>
+    <div id="memory-processes"></div>
+    <fieldset id="memory-options" class="stack" disabled>
+      <label class="row"><input id="memory-use-ws" type="checkbox">启用工作集条件</label>
+      <label>工作集达到（MB）<input id="memory-ws" type="number" min="1" max="1048576" step="any"></label>
+      <label class="row"><input id="memory-use-avail" type="checkbox">启用系统可用内存条件</label>
+      <label>系统可用内存低于（GB）<input id="memory-avail" type="number" min="0.1" max="1024" step="any"></label>
+      <label>释放后冷却（分钟）<input id="memory-cooldown" type="number" min="1" max="1440" step="any"></label>
+      <label class="row"><input id="memory-clean-residual" type="checkbox" aria-describedby="memory-residual-help">自动清理残留进程</label>
+      <p id="memory-residual-help" class="muted">使用守护里设置的游戏路径。持续 60 秒确认既无窗口也无活动连接后，才会结束残留进程。</p>
+    </fieldset>
+    <div class="row actions"><button id="memory-save" disabled>保存设置</button><button id="memory-start" class="primary" disabled>开启自动</button><button id="memory-stop" class="danger" disabled>关闭自动</button><button id="memory-release" disabled>立即释放</button></div>
+    <p class="muted">每 5 秒检查内存条件，工作集至少 1500 MB 才会释放。连续 3 次释放后内存仍不足会停止自动释放。Ctrl+Alt+F10 关闭自动模式。</p>
+    <p id="memory-notice" class="notice" role="status"></p>
+  </section>
+  <section class="panel logs"><h2>内存日志</h2><ol id="memory-events"></ol></section>
+</section>
+
+</dialog>
+
+<script src="webview.js"></script>
+<script src="character-overview.js"></script>
+<script src="runtime-log.js"></script>
+<script src="dashboard.js"></script>
+<script src="menu-pointer.js"></script>
+<script src="memory-test.js"></script>
+<script src="garden.js"></script>
+<script src="notifications.js"></script>
+<script src="updates.js"></script>
+<script src="memory.js"></script>
+</body>
+</html>

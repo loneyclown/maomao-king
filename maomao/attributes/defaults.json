@@ -1,0 +1,300 @@
+{
+  "version": 1,
+  "game_exe": "",
+  "templates": {
+    "bc0e2310937e505b863c017ee6ad513c": {
+      "name": "力量",
+      "text": "力量:{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "f52a72b41d6f579eb1cd8f66ca0a0574": {
+      "name": "敏捷",
+      "text": "敏捷：{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "a4fe1803b0355e4d971a0dd3313d09ea": {
+      "name": "智力",
+      "text": "智力：{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "9c3637fea0e8508fb05b9e380f31ff89": {
+      "name": "運氣",
+      "text": "運氣：{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "0b9a3b44a7de5e34b6582f1fbf46ebbb": {
+      "name": "攻擊力",
+      "text": "攻擊力：{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "1258d4784daf52b6b3ea2bf936f0c1e1": {
+      "name": "魔法力",
+      "text": "魔法力：{数值}",
+      "regex": false,
+      "variants": []
+    },
+    "c1567f9bcd7e5b2aa53f2614846b727b": {
+      "name": "STR %",
+      "text": "STR {数值}%",
+      "regex": false,
+      "variants": []
+    },
+    "3452fe4efee6512f9aec06fad182c9e5": {
+      "name": "依照被動技能來增加",
+      "text": "依照被動技能{数值}來增加",
+      "regex": false,
+      "variants": []
+    },
+    "667d2fed38b151d1a71bc95c466d1f47": {
+      "name": "最終傷害",
+      "text": "最終傷害：{数值}%",
+      "regex": false,
+      "variants": []
+    },
+    "af907f4bd6b25a2aa7b3901effea8d45": {
+      "name": "加持技能持續時間",
+      "text": "加持技能持續時間：{数值}%",
+      "regex": false,
+      "variants": []
+    },
+    "317ef91058db5821a0f8a87fa82e0b33": {
+      "name": "力量 (2)",
+      "text": "力量:{数值}",
+      "regex": false,
+      "variants": [
+        "力量：{数值}"
+      ]
+    },
+    "627d1b5a1d475548945881e0131f3965": {
+      "name": "攻击力",
+      "text": "攻擊力:{数值}",
+      "regex": true,
+      "variants": [
+        "攻.力[：:]{数值}"
+      ]
+    }
+  },
+  "aliases": {},
+  "presets": [
+    {
+      "id": "4717c539-b1a5-46d5-ba91-9ddb1fade2f2",
+      "name": "力量攻击",
+      "kind": "template",
+      "config": {
+        "groups": [
+          {
+            "name": "力量12+",
+            "required": 1,
+            "conditions": [
+              {
+                "template": "bc0e2310937e505b863c017ee6ad513c",
+                "values": {
+                  "数值": {
+                    "op": "ge",
+                    "value": "12"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "攻击12+",
+            "required": 1,
+            "conditions": [
+              {
+                "template": "0b9a3b44a7de5e34b6582f1fbf46ebbb",
+                "values": {
+                  "数值": {
+                    "op": "ge",
+                    "value": "12"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "min_confidence": 0.65
+    },
+    {
+      "id": "0fb08495-002d-4486-af59-567f6db2732f",
+      "name": "强混属性：力量≥12&攻击力≥14（示例）",
+      "kind": "template",
+      "config": {
+        "groups": [
+          {
+            "name": "力量至少 12",
+            "required": 1,
+            "conditions": [
+              {
+                "template": "317ef91058db5821a0f8a87fa82e0b33",
+                "values": {
+                  "数值": {
+                    "op": "ge",
+                    "value": "12"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "攻击力至少 14",
+            "required": 1,
+            "conditions": [
+              {
+                "template": "627d1b5a1d475548945881e0131f3965",
+                "values": {
+                  "数值": {
+                    "op": "ge",
+                    "value": "14"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "min_confidence": 0.5,
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "902baced-b5c8-4a60-a615-cd8a4ee82eb5",
+      "name": "强混失败提示（示例）",
+      "kind": "text",
+      "config": {
+        "pattern": "失败了|裝備沒有損失升級次數|装备没有损失升级次数",
+        "mode": "regex",
+        "scope": "full",
+        "required": 1,
+        "expected": 0,
+        "ignore_case": false,
+        "ignore_space": true,
+        "line_break": "join",
+        "min_confidence": 0.5
+      },
+      "min_confidence": 0.5,
+      "region": [
+        0.0,
+        0.0,
+        1.0,
+        1.0
+      ]
+    },
+    {
+      "id": "8c5819e2-ac06-446a-b25b-ef0682ba8d68",
+      "name": "3 STR 12",
+      "kind": "template",
+      "config": {
+        "groups": [
+          {
+            "name": "条件组 1",
+            "required": 3,
+            "conditions": [
+              {
+                "template": "c1567f9bcd7e5b2aa53f2614846b727b",
+                "values": {
+                  "数值": {
+                    "op": "ge",
+                    "value": "12"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "min_confidence": 0.65,
+      "region": [
+        0.7453125,
+        0.5194444444444445,
+        0.8875,
+        0.5962962962962963
+      ]
+    },
+    {
+      "id": "d051a0b3-58fa-4d2e-a4bc-baedbabdd154",
+      "name": "怪怪分解-传说",
+      "kind": "text",
+      "config": {
+        "pattern": "欲統一精化的萌獸卡片中，包含傳說等級的萌",
+        "mode": "contains",
+        "scope": "lines",
+        "required": 1,
+        "expected": 0,
+        "ignore_case": false,
+        "ignore_space": false,
+        "line_break": "join",
+        "min_confidence": 0.65
+      },
+      "min_confidence": 0.65,
+      "region": [
+        0.434375,
+        0.44351851851851853,
+        0.5666666666666667,
+        0.48055555555555557
+      ]
+    },
+    {
+      "id": "63f0eb49-06b1-4260-bb44-f020d6b45371",
+      "name": "2终普怪",
+      "kind": "template",
+      "config": {
+        "groups": [
+          {
+            "name": "终伤",
+            "required": 2,
+            "conditions": [
+              {
+                "template": "667d2fed38b151d1a71bc95c466d1f47",
+                "values": {
+                  "数值": {
+                    "op": "any"
+                  }
+                }
+              }
+            ]
+          },
+          {
+            "name": "被动持续",
+            "required": 1,
+            "conditions": [
+              {
+                "template": "3452fe4efee6512f9aec06fad182c9e5",
+                "values": {
+                  "数值": {
+                    "op": "any"
+                  }
+                }
+              },
+              {
+                "template": "af907f4bd6b25a2aa7b3901effea8d45",
+                "values": {
+                  "数值": {
+                    "op": "any"
+                  }
+                }
+              }
+            ]
+          }
+        ]
+      },
+      "min_confidence": 0.8,
+      "region": [
+        0.5484375,
+        0.32407407407407407,
+        0.7223958333333333,
+        0.4203703703703704
+      ]
+    }
+  ]
+}

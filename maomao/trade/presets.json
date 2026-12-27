@@ -1,0 +1,138 @@
+[
+  {
+    "id": "trade-1",
+    "name": "沙漠石榴跑商",
+    "script": {
+      "schema_version": 1,
+      "engine": "desert_trade",
+      "images": {
+        "desert_buy_map": "assets/296c099f3433d2f607a9.png",
+        "desert_sell_map": "assets/e1b1564ab38285ee5c43.png",
+        "desert_buy_npc": "assets/21ddd8aa69a92dbc7b99.png",
+        "desert_buy_portrait": "assets/dd8883868dae2dd920c3.png",
+        "desert_sell_npc": "assets/370f91fdaaddf32c0ba9.png",
+        "desert_cargo": "assets/eb4946b7ba63752ea310.png",
+        "desert_item": "assets/4663df49bed0c1b03442.png",
+        "desert_cargo_item": "assets/aba5c2f956c7f4515788.png",
+        "desert_buy": "assets/025d04e01e6eec5d0d2d.png",
+        "desert_sell": "assets/747cb8097fd45447d6f0.png",
+        "desert_confirm": "assets/a17205bd2730ffece290.png",
+        "desert_quantity_field": "assets/d2ecd12a65e94d0529fb.png",
+        "desert_cancel": "assets/38d6adf230129aac7279.png"
+      },
+      "steps": [],
+      "trade_route": {
+        "item_name": "沙漠石榴",
+        "buy_merchant": "史萊",
+        "sell_merchant": "馬瑟爾",
+        "buy_search": "right",
+        "buy_exit": "left",
+        "sell_exit": "up",
+        "sell_scroll_offset": 222,
+        "buy_npc_offset": [
+          0,
+          -59
+        ],
+        "sell_npc_offset": [
+          0,
+          -74
+        ]
+      }
+    },
+    "end": {
+      "mode": "coins",
+      "seconds": 0,
+      "region": null
+    },
+    "confidence": 0.7
+  },
+  {
+    "id": "trade-2",
+    "name": "海豹皮革跑商",
+    "script": {
+      "schema_version": 1,
+      "engine": "desert_trade",
+      "images": {
+        "desert_buy_map": "assets/3d21d8662ccf6c00339f.png",
+        "desert_sell_map": "assets/57db1480889fee0d3f57.png",
+        "desert_buy_npc": "assets/f4f9d1869a296de28281.png",
+        "desert_sell_npc": "assets/ffdeadaaa70e089732d6.png",
+        "desert_cargo": "assets/eb4946b7ba63752ea310.png",
+        "desert_item": "assets/a1e9d9a9589ba298d3dc.png",
+        "desert_cargo_item": "assets/e34c85988cdfe756b939.png",
+        "desert_buy": "assets/025d04e01e6eec5d0d2d.png",
+        "desert_sell": "assets/747cb8097fd45447d6f0.png",
+        "desert_confirm": "assets/a17205bd2730ffece290.png",
+        "desert_quantity_field": "assets/d2ecd12a65e94d0529fb.png",
+        "desert_cancel": "assets/38d6adf230129aac7279.png"
+      },
+      "steps": [],
+      "trade_route": {
+        "item_name": "海豹皮革",
+        "buy_merchant": "瑪帕",
+        "sell_merchant": "馬瑟爾",
+        "buy_search": "none",
+        "buy_exit": "up",
+        "sell_exit": "up",
+        "sell_scroll_offset": 246,
+        "recognition": {
+          "buy_map": {
+            "text": "孤獨的沙漠-3",
+            "mode": "text"
+          },
+          "sell_map": {
+            "text": "寂寞的沙漠-3|寂實的沙漠-3",
+            "mode": "text"
+          },
+          "buy_npc": {
+            "text": "瑪帕",
+            "offset": [
+              -3,
+              -30
+            ],
+            "mode": "text",
+            "region": [
+              856,
+              13,
+              483,
+              273
+            ]
+          },
+          "item": {
+            "text": "海豹皮革",
+            "mode": "text"
+          },
+          "cargo_item": {
+            "text": "海豹皮革",
+            "mode": "text"
+          },
+          "sell_npc": {
+            "text": "慈悲",
+            "offset": [
+              13,
+              -61
+            ],
+            "mode": "text"
+          }
+        },
+        "buy_npc_offset": [
+          -2,
+          54
+        ],
+        "sell_npc_offset": [
+          53,
+          -3
+        ]
+      },
+      "metadata": {
+        "trade_name": "海豹皮革跑商"
+      }
+    },
+    "end": {
+      "mode": "coins",
+      "seconds": 0,
+      "region": null
+    },
+    "confidence": 0.7
+  }
+]

@@ -1,0 +1,9 @@
+.familiar-settings{max-width:1000px;width:100%;margin:0 auto;padding:14px;box-sizing:border-box}
+.familiar-settings p{line-height:1.6}.familiar-settings fieldset{border:0;padding:0;margin:12px 0 0}
+.familiar-settings>.panel{margin-bottom:14px}.familiar-settings .head{flex-wrap:wrap}
+.result-table{overflow:auto;max-height:350px}.result-table table{width:100%;border-collapse:collapse;font-size:12px}
+.result-table th,.result-table td{text-align:left;padding:8px 5px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.point-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.point-list>div{border:1px solid var(--line);border-radius:8px;padding:10px}.point-list p{font-size:12px;overflow-wrap:anywhere}
+#game-exe{overflow-wrap:anywhere}
+@media(max-width:650px){.point-list{grid-template-columns:1fr}}

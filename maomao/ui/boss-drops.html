@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BOSS掉落台账</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+<main class="boss-ledger">
+  <section class="panel stack"><h1>BOSS掉落台账</h1>
+  <p>单读请先在游戏中打开掉落明细。「全部读取」会自动打开排行榜并逐个读取。游戏 EXE 沿用守护设置。</p>
+  <div class="row actions drops-toolbar"><button id="drops-read" class="primary">读取列表并追加</button><button id="drops-read-all">全部读取</button><button id="drops-read-selected">筛选读取</button><label>角色名<select id="drops-player"><option value="">全部角色</option></select></label><span id="drops-total">台账共 0 条</span></div>
+  <p id="drops-notice" role="status" aria-live="polite"></p>
+  <div class="row drops-luck">
+    <strong>欧皇统计</strong><label>统计日期<input id="drops-luck-date" type="date"></label><span id="drops-day-luck" role="status">正在读取台账…</span><small>按 SS → S → A → B 级依次比较</small>
+    <div id="drops-luck-items" role="region" aria-label="欧皇的 SS 和 S 级掉落" tabindex="0"></div>
+  </div>
+  <p class="muted">支持游戏中打开的自己或其他角色掉落列表。重复读取只补新增，同日同角色、BOSS、物品按出现次数去重。读取时自动补齐旧记录的物品名称；未解析的名称保留编号。台账保存在本机，重启后保留。</p>
+  <p class="muted">仅读取仍被引用的完整列表，忽略已释放文本。若仍提示多份列表，请关闭并重新打开目标列表后再读。</p>
+  <div class="row drops-filters">
+    <label>掉落日期从<input id="drops-from" type="date"></label>
+    <label>至<input id="drops-to" type="date"></label>
+    <label>类型<select id="drops-type"><option value="">全部类型</option><optgroup label="等级"><option value="grade:SS">SS级</option><option value="grade:S">S级</option><option value="grade:A">A级</option><option value="grade:B">B级</option><option value="grade:">未分类</option></optgroup><optgroup id="drops-type-items" label="物品"></optgroup></select></label>
+    <button id="drops-reset-filters">清除筛选</button>
+  </div>
+  <p id="drops-filter-notice" class="notice" role="alert"></p>
+  <div id="drops-stats" class="row" role="group" aria-label="当前角色筛选的等级统计"></div>
+  <details class="drops-item-stats" open>
+    <summary id="drops-items-summary">掉落统计（0 组，共 0 次）</summary>
+    <div class="row drops-chart-toolbar"><label>统计维度<select id="drops-dimension"><option value="item">按物品</option><option value="grade">按等级</option><option value="player">按角色</option><option value="date">按日</option><option value="month">按月</option></select></label><p class="muted">统计跟随筛选；每条已入账记录计 1 次，不代表箱内物品数量。</p></div>
+    <p id="drops-stats-empty" class="muted">暂无符合筛选的记录</p>
+    <div id="drops-chart"><div id="drops-pie" role="img" aria-label="暂无符合筛选的记录"></div><ul id="drops-chart-legend" aria-label="数量与占比"></ul></div>
+  </details>
+  </section><div class="drops-table panel"><table><caption class="muted">掉落记录（掉落日期从新到旧）</caption><thead><tr><th scope="col">掉落日期</th><th scope="col">角色</th><th scope="col">BOSS</th><th scope="col">物品名称</th><th scope="col">分类</th><th scope="col">物品编号</th><th scope="col">入账时间</th></tr></thead><tbody id="drops-records"></tbody></table></div>
+</main>
+<dialog id="drops-roster" class="panel" aria-labelledby="drops-roster-title">
+  <form class="stack" method="dialog">
+    <h2 id="drops-roster-title">选择要读取的角色</h2>
+    <div id="drops-roster-list" role="group" aria-labelledby="drops-roster-title"></div>
+    <div class="row actions"><button value="cancel">取消</button><button id="drops-roster-confirm" value="confirm" class="primary" disabled>确定</button></div>
+  </form>
+</dialog>
+<script src="webview.js"></script>
+<script src="drop-grades.js"></script>
+<script src="boss-drops.js"></script>
+</body>
+</html>

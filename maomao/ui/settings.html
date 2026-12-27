@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>守护设置</title>
+<link rel="stylesheet" href="ui.css">
+</head>
+<body>
+  <header class="settings-header">
+    <div class="head"><h2 id="settings-title">守护设置</h2><button id="login-test-stop" hidden>停止测试</button><button id="settings-close" autofocus>关闭</button></div>
+    <div class="row settings-tabs" role="group" aria-label="设置分类">
+      <button id="settings-tab-client" aria-pressed="true" aria-controls="settings-client">客户端与登录</button>
+      <button id="settings-tab-calibration" aria-pressed="false" aria-controls="settings-calibration">识别校准</button>
+    </div>
+  </header>
+  <fieldset id="settings" disabled>
+    <div id="settings-body">
+      <section id="settings-client" class="stack" aria-label="客户端与登录">
+        <div class="row labelrow"><label class="grow">游戏 EXE<input id="game_exe"></label><button data-pick="game_exe">选择</button></div>
+        <div class="row labelrow"><label class="grow">启动器 EXE<input id="launcher_exe"></label><button data-pick="launcher_exe">选择</button></div>
+        <label>启动按钮文字（直接启动游戏时留空）<input id="launcher_button"></label>
+        <label>启动参数（JSON 数组）<input id="launcher_args" placeholder="[]"></label>
+        <label>账号<input id="username" autocomplete="off"></label>
+        <div class="row labelrow">
+          <label class="grow">密码<input id="password" type="password" autocomplete="off"></label>
+          <button id="password-toggle" type="button" aria-label="显示密码" aria-pressed="false" title="显示密码" aria-controls="password"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/></svg></button>
+        </div>
+        <label>登录输入方式<select id="input_mode"><option value="keyboard">键盘逐字输入</option><option value="clipboard">剪贴板粘贴</option></select></label>
+        <label>在线判断方式<select id="online_mode"><option value="memory">读取内存（默认）</option><option value="visual">图像／OCR（备用）</option></select></label>
+        <p class="muted">内存模式无需校准在线标识；登录页、掉线提示和输入区域仍须校准。读取失败不会自动认定掉线，可切换图像／OCR 模式。</p>
+        <span id="credential-status" class="muted"></span>
+      </section>
+      <section id="settings-calibration" hidden aria-label="识别校准">
+        <div class="stack">
+          <label>校准项目<select id="target"></select></label>
+          <label id="kind-label">识别方式<select id="kind"><option value="image">图片</option><option value="text">文字</option></select></label>
+          <label id="text-label" hidden>匹配文字<input id="marker-text"></label>
+          <label id="match-label" hidden>文字匹配<select id="match"><option value="exact">整行一致</option><option value="contains">行内包含</option></select></label>
+          <label id="threshold-label">最低相似度或 OCR 置信度<input id="threshold" type="number" min=".5" max="1" step=".01"></label>
+          <div class="row"><button id="capture">截取游戏</button><button id="delayed">3 秒后截图</button></div>
+          <div class="row"><button id="test">测试识别</button><button id="remove" hidden>清除</button></div>
+          <p id="cal-status" aria-live="polite"></p><div id="ocr-preview"></div>
+        </div>
+        <div class="preview">
+          <p id="no-image">截图后在公共校准窗口框选并应用。</p>
+          <div id="preview-image"><img id="calibration-preview" hidden alt="已应用的游戏截图" style="max-width:100%"></div>
+        </div>
+      </section>
+    </div>
+    <footer class="row settings-footer">
+      <button id="save" class="primary">保存设置</button><button id="login-test">保存并测试登录</button><p id="notice" class="notice" role="status"></p>
+    </footer>
+  </fieldset>
+
+
+<script src="webview.js"></script><script src="screenshot-selection.js"></script>
+<script src="ocr-preview.js"></script><script src="settings.js"></script>
+</body>
+</html>

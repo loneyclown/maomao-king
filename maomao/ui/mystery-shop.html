@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>神秘商店</title>
+  <link rel="stylesheet" href="ui.css">
+  <style>
+    main{padding:16px 18px}
+    .shop-table th,.shop-table td{vertical-align:middle}
+    .shop-table .enabled-column{width:90px;text-align:center;white-space:nowrap}
+    .shop-table .numeric-column{width:24%}
+    .shop-table input[type=checkbox]{width:16px;height:16px;min-height:0;margin:0;vertical-align:middle;accent-color:var(--accent)}
+    .shop-table input[type=number]{font-size:13px}
+  </style>
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand">神秘商店</div>
+    <div class="row"><button id="mystery-shop-capture" type="button" disabled>读取当前列表</button><button id="mystery-shop-reload" type="button">重新读取</button><button id="close-mystery-shop" type="button">关闭</button></div>
+  </header>
+  <main>
+    <form id="mystery-shop-form" class="stack">
+      <div>
+        <p>启动时先巡检一轮，同时开启聊天读取。之后收到刷新提示再巡检。仅购买已勾选的商品，份数留空按当次允许的最大值，阈值留空不设价格限制。</p>
+        <p>阈值从最低价算起。例如 5000 万～1.5 亿设为 20%，最高买入价是 7000 万。</p>
+        <p>同名商品按币种分别配置。旧规则显示为「未指定」，仅在已知币种唯一时生效。改用具体币种时，请取消勾选旧规则。</p>
+      </div>
+      <div class="table-scroll shop-table">
+        <table aria-label="购买规则">
+          <thead><tr><th scope="col" class="enabled-column">启用购买</th><th scope="col">商品</th><th scope="col">币种</th><th scope="col" class="numeric-column">购买份数</th><th scope="col" class="numeric-column">价格阈值 (%)</th></tr></thead>
+          <tbody id="mystery-shop-items"></tbody>
+        </table>
+      </div>
+      <div class="row actions">
+        <button id="mystery-shop-import" type="button" disabled>导入名单</button>
+        <button id="mystery-shop-export" type="button" disabled>导出名单</button>
+        <button id="mystery-shop-save" type="submit" disabled>保存设置</button>
+        <button id="mystery-shop-start" type="button" class="primary" disabled>保存并开始监听</button>
+        <button id="mystery-shop-stop" type="button" class="danger" disabled>停止监听</button>
+      </div>
+      <p id="mystery-shop-status" role="status">正在读取…</p>
+      <p id="mystery-shop-notice" class="notice" role="alert"></p>
+    </form>
+  </main>
+  <script src="webview.js"></script>
+  <script src="mystery-shop.js"></script>
+</body>
+</html>

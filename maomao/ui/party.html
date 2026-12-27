@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>组队脚本</title><link rel="stylesheet" href="ui.css">
+<style>
+body{height:100vh;overflow:hidden}main{padding:16px;display:flex;flex-direction:column;gap:12px;min-height:0;flex:1;overflow:auto}.plan{display:grid;grid-template-columns:2fr 1fr;gap:14px}.controls{display:flex;gap:8px;flex-wrap:wrap}.log-panel{display:flex;flex-direction:column;min-height:160px;flex:1}#logs{overflow:auto;min-height:100px;flex:1;font-size:13px;user-select:text;margin:8px 0;padding:0;list-style:none}#logs li{border-top:1px solid #edf1f5;padding:6px 0;white-space:pre-wrap;overflow-wrap:anywhere}#file{overflow-wrap:anywhere;font-size:11px;color:var(--muted)}.route{font-size:12px;color:var(--muted);line-height:1.8}#progress{font-size:18px;font-weight:650}@media(max-width:680px){.plan{grid-template-columns:1fr}}
+</style></head><body>
+<header class="app-header"><div class="brand">组队脚本</div><span>组队副本 · 完整循环与单图测试</span></header>
+<main>
+<p id="notice" class="notice" role="alert"></p>
+<section class="panel">
+<div class="plan"><label>执行脚本<select id="script"></select></label><label id="maximum-field">完整流程执行次数<input id="maximum" type="number" min="1" max="1000000" step="1" value="1" required></label></div>
+<p id="route" class="route">组队大厅 → 拉克里斯对话 → 地图1飞行 → 地图2瞬移清怪、钩锁 → 地图3连续飞行关卡 → 地图4瞬移清怪 → 地图5清怪按F → 返回大厅计1次</p>
+<div id="entry-calibration"><div class="controls"><button id="entry-point">准心标定大厅 NPC</button><span id="entry-summary" class="route">尚未标定</span></div>
+<p class="route">在大厅截图上选中拉克里斯身体并保存，完整循环共用该点。改变分辨率、DPI或大厅镜头位置后请重新标定。</p>
+</div>
+<div class="controls"><button id="start" class="primary">启动（3秒后）</button><button id="resume-dragon" hidden>继续御龙魔</button><button id="stop" class="danger">停止组队脚本</button></div>
+<p id="status" role="status">正在读取状态…</p><p id="progress"></p>
+<p id="run-hint" class="route">启动后切回游戏。单图选项仅测试当前关卡；执行中可用 Ctrl+Alt+F10 停止。关闭此页面不会停止任务。</p>
+</section>
+<section class="panel log-panel"><div class="head"><h2>运行日志</h2><span>保留最近500条</span></div><ul id="logs" tabindex="0" aria-label="组队运行日志"></ul><p id="file"></p></section>
+</main><script src="webview.js"></script><script src="screenshot-selection.js"></script><script src="runtime-log.js"></script><script src="party.js"></script></body></html>

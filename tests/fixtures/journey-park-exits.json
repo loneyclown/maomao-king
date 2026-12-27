@@ -1,0 +1,102 @@
+{
+  "source": "Local Map9_000.wz and String_000.wz, read-only export 2026-11-25",
+  "name": "消滅的旅途",
+  "maps": [
+    {
+      "map_id": 954070000,
+      "title": "1階段：風化的開心與憤怒的地",
+      "door": {
+        "pn": "next00",
+        "pt": 7,
+        "script": "mPark_nextStage",
+        "x": 1172,
+        "y": -784
+      },
+      "standing_y": -780,
+      "platform_x": [
+        186,
+        1409
+      ]
+    },
+    {
+      "map_id": 954070100,
+      "title": "2階段：風化的悲傷與歡樂的地",
+      "door": {
+        "pn": "next00",
+        "pt": 7,
+        "script": "mPark_nextStage",
+        "x": 1301,
+        "y": -846
+      },
+      "standing_y": -852,
+      "platform_x": [
+        712,
+        1485
+      ]
+    },
+    {
+      "map_id": 954070200,
+      "title": "3階段：岩石與火焰的領土",
+      "door": {
+        "pn": "next00",
+        "pt": 7,
+        "script": "mPark_nextStage",
+        "x": 967,
+        "y": -443
+      },
+      "standing_y": -441,
+      "platform_x": [
+        367,
+        1167
+      ]
+    },
+    {
+      "map_id": 954070300,
+      "title": "4階段：靈魂的領土",
+      "door": {
+        "pn": "next00",
+        "pt": 7,
+        "script": "mPark_nextStage",
+        "x": -32,
+        "y": -381
+      },
+      "standing_y": -388,
+      "platform_x": [
+        -328,
+        322
+      ]
+    },
+    {
+      "map_id": 954070400,
+      "title": "5階段：洞穴下方",
+      "door": {
+        "pn": "next00",
+        "pt": 7,
+        "script": "mPark_nextStage",
+        "x": 1333,
+        "y": -21
+      },
+      "standing_y": -28,
+      "platform_x": [
+        471,
+        1606
+      ]
+    },
+    {
+      "map_id": 954070500,
+      "title": "6階段：亞勒瑪的隱身處",
+      "door": {
+        "pn": "final00",
+        "pt": 7,
+        "script": "mPark_final",
+        "x": 1030,
+        "y": 185
+      },
+      "standing_y": 177,
+      "platform_x": [
+        -1574,
+        1216
+      ]
+    }
+  ]
+}
